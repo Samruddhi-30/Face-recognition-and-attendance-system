@@ -28,8 +28,8 @@ def recognize_user():
     print("\nPress space to capture photo")
     print("\nPress Q to exit")
 
-    prev_face_area = None     
-    is_live = False
+    # prev_face_area = None     
+    # is_live = False
    
 
     while True:
@@ -79,33 +79,33 @@ def recognize_user():
             top, right, bottom, left = face_locations[0]
             cv2.rectangle(result_frame, (left, top), (right, bottom), (0, 255, 0), 2)
 
-            face_width = right - left
-            face_height = bottom - top
-            current_face_area = face_width * face_height
+            # face_width = right - left
+            # face_height = bottom - top
+            # current_face_area = face_width * face_height
             
 
-            is_live = False
+            # is_live = False
 
-            if prev_face_area is not None:
-                area_change = abs(current_face_area - prev_face_area)
+            # if prev_face_area is not None:
+            #     area_change = abs(current_face_area - prev_face_area)
 
-                if area_change > 1500:   # small natural movement
-                    is_live = True
+            #     if area_change > 1500:   # small natural movement
+            #         is_live = True
 
-            prev_face_area = current_face_area
+            # prev_face_area = current_face_area
 
-            if min_distance < threshold and is_live:
-                print(f"\n✓ RECOGNIZED: {best_match_name} (confidence: {1-min_distance:.2%})")
+            if min_distance < threshold : #and is_live
+                print(f"\nRECOGNIZED: {best_match_name} (confidence: {1-min_distance:.2%})")
                 user_id = get_user_id(best_match_name)
                 if user_id :
                     result = auto_attendance(user_id)
                     print(result['message'])
                 cv2.putText(result_frame , f"{best_match_name} Detected" , (left,top-10) , cv2.FONT_HERSHEY_SIMPLEX , 0.7 , (0,255,0),2)
-            elif min_distance< threshold and not is_live:
-                print("Liveness check failed...")
+            # elif min_distance< threshold and not is_live:
+            #     print("Liveness check failed...")
             else :
                 cv2.putText(result_frame , "Not recognized!!!" , (10,30) ,cv2.FONT_HERSHEY_SIMPLEX , 0.7,(0,255,0),2)
-                print(f"\n✗ NOT RECOGNIZED: Unknown person (best match was {best_match_name} with distance {min_distance})")
+                print(f"\nNOT RECOGNIZED: Unknown person (best match was {best_match_name} with distance {min_distance})")
                 print("Identity check failed")
                 
             cv2.imshow("Result image" , result_frame)
@@ -121,3 +121,4 @@ def recognize_user():
 
 if __name__ == "__main__":
     recognize_user()  
+ 
